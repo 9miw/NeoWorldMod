@@ -1,6 +1,7 @@
 package com.ambition.neoworld.item;
 
 import java.util.List;
+import java.util.Locale;
 import com.ambition.neoworld.economy.CurrencyMath;
 
 import com.ambition.neoworld.registry.ModDataComponents;
@@ -82,6 +83,12 @@ public class CoinItem extends Item {
             setCoinValue(stack, valuePerCoin);
         }
         return stack;
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return super.getName(stack).copy()
+                .append(String.format(Locale.ROOT, " (%,d)", getCoinValue(stack)));
     }
 
     // แสดงคำอธิบาย (Tooltip) ใต้ชื่อไอเทม
